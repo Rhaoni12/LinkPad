@@ -1,0 +1,5 @@
+"Anexei o código atual do meu app Android (LinkPad, em /home/rhaoni/BtHidRemote). Não sou programador. Quero fazer apenas a seguinte alteração: [DESCREVA AQUI].
+Regras obrigatórias:
+1. Não reescreva arquivos inteiros. Gere um script Python curto (patch) que altere apenas as linhas necessárias.
+2. Use assert no Python antes de substituir qualquer trecho, para que o script avise se o trecho não for encontrado em vez de corromper o arquivo.
+3. Não altere nada fora do que pedi."
