@@ -1,0 +1,209 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.example.bthidremote"
+4    android:versionCode="4"
+5    android:versionName="1.3.1" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="28"
+9        android:targetSdkVersion="34" />
+10
+11    <uses-permission
+11-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:4:5-95
+12        android:name="android.permission.BLUETOOTH"
+12-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:4:22-65
+13        android:maxSdkVersion="30" />
+13-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:4:66-92
+14    <uses-permission
+14-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:5:5-101
+15        android:name="android.permission.BLUETOOTH_ADMIN"
+15-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:5:22-71
+16        android:maxSdkVersion="30" />
+16-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:5:72-98
+17    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+17-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:6:5-76
+17-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:6:22-73
+18    <uses-permission
+18-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:7:5-120
+19        android:name="android.permission.BLUETOOTH_SCAN"
+19-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:7:22-70
+20        android:usesPermissionFlags="neverForLocation" />
+20-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:7:71-117
+21    <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE" />
+21-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:8:5-78
+21-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:8:22-75
+22    <uses-permission
+22-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:9:5-106
+23        android:name="android.permission.ACCESS_FINE_LOCATION"
+23-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:9:22-76
+24        android:maxSdkVersion="30" />
+24-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:9:77-103
+25    <uses-permission
+25-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:10:5-108
+26        android:name="android.permission.ACCESS_COARSE_LOCATION"
+26-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:10:22-78
+27        android:maxSdkVersion="30" />
+27-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:10:79-105
+28    <uses-permission android:name="android.permission.INTERNET" />
+28-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:11:5-67
+28-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:11:22-64
+29    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+29-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:12:5-79
+29-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:12:22-76
+30    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+30-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:13:5-76
+30-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:13:22-73
+31    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+31-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:14:5-86
+31-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:14:22-83
+32    <uses-permission android:name="android.permission.VIBRATE" />
+32-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:15:5-66
+32-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:15:22-63
+33    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+33-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:17:9-81
+33-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:17:26-78
+34    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+34-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:18:9-98
+34-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:18:26-95
+35    <uses-permission android:name="android.permission.WAKE_LOCK" />
+35-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:19:9-72
+35-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:19:26-69
+36    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+36-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:20:9-83
+36-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:20:26-80
+37    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+37-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:21:9-81
+37-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:21:26-78
+38
+39    <permission
+39-->[androidx.core:core:1.13.1] /home/rhaoni/.gradle/caches/transforms-4/8e96f9e789a319018466034ccd775481/transformed/core-1.13.1/AndroidManifest.xml:22:5-24:47
+40        android:name="com.example.bthidremote.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+40-->[androidx.core:core:1.13.1] /home/rhaoni/.gradle/caches/transforms-4/8e96f9e789a319018466034ccd775481/transformed/core-1.13.1/AndroidManifest.xml:23:9-81
+41        android:protectionLevel="signature" />
+41-->[androidx.core:core:1.13.1] /home/rhaoni/.gradle/caches/transforms-4/8e96f9e789a319018466034ccd775481/transformed/core-1.13.1/AndroidManifest.xml:24:9-44
+42
+43    <uses-permission android:name="com.example.bthidremote.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+43-->[androidx.core:core:1.13.1] /home/rhaoni/.gradle/caches/transforms-4/8e96f9e789a319018466034ccd775481/transformed/core-1.13.1/AndroidManifest.xml:26:5-97
+43-->[androidx.core:core:1.13.1] /home/rhaoni/.gradle/caches/transforms-4/8e96f9e789a319018466034ccd775481/transformed/core-1.13.1/AndroidManifest.xml:26:22-94
+44
+45    <application
+45-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:22:5-45:19
+46        android:allowBackup="true"
+46-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:23:9-35
+47        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+47-->[androidx.core:core:1.13.1] /home/rhaoni/.gradle/caches/transforms-4/8e96f9e789a319018466034ccd775481/transformed/core-1.13.1/AndroidManifest.xml:28:18-86
+48        android:debuggable="true"
+49        android:extractNativeLibs="false"
+50        android:icon="@mipmap/ic_launcher"
+50-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:24:9-43
+51        android:label="NEXUS PAD"
+51-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:26:9-34
+52        android:roundIcon="@mipmap/ic_launcher_round"
+52-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:25:9-54
+53        android:supportsRtl="true"
+53-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:27:9-35
+54        android:theme="@android:style/Theme.DeviceDefault.NoActionBar" >
+54-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:28:9-71
+55        <activity
+55-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:29:9-40:20
+56            android:name="com.example.bthidremote.MainActivity"
+56-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:30:13-41
+57            android:configChanges="orientation|screenSize|keyboardHidden"
+57-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:32:13-74
+58            android:exported="true"
+58-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:31:13-36
+59            android:screenOrientation="portrait"
+59-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:33:13-49
+60            android:showWhenLocked="true"
+60-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:34:13-42
+61            android:turnScreenOn="true" >
+61-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:35:13-40
+62            <intent-filter>
+62-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:36:13-39:29
+63                <action android:name="android.intent.action.MAIN" />
+63-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:37:17-69
+63-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:37:25-66
+64
+65                <category android:name="android.intent.category.LAUNCHER" />
+65-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:38:17-77
+65-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:38:27-74
+66            </intent-filter>
+67        </activity>
+68
+69        <service
+69-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:41:13-44:63
+70            android:name="com.example.bthidremote.hid.KeepAliveService"
+70-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:42:13-49
+71            android:exported="false"
+71-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:43:13-37
+72            android:foregroundServiceType="connectedDevice" />
+72-->/home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:44:13-60
+73
+74        <provider
+74-->[androidx.emoji2:emoji2:1.3.0] /home/rhaoni/.gradle/caches/transforms-4/8e328afa83ecd43817fc9f1104d32f06/transformed/emoji2-1.3.0/AndroidManifest.xml:24:9-32:20
+75            android:name="androidx.startup.InitializationProvider"
+75-->[androidx.emoji2:emoji2:1.3.0] /home/rhaoni/.gradle/caches/transforms-4/8e328afa83ecd43817fc9f1104d32f06/transformed/emoji2-1.3.0/AndroidManifest.xml:25:13-67
+76            android:authorities="com.example.bthidremote.androidx-startup"
+76-->[androidx.emoji2:emoji2:1.3.0] /home/rhaoni/.gradle/caches/transforms-4/8e328afa83ecd43817fc9f1104d32f06/transformed/emoji2-1.3.0/AndroidManifest.xml:26:13-68
+77            android:exported="false" >
+77-->[androidx.emoji2:emoji2:1.3.0] /home/rhaoni/.gradle/caches/transforms-4/8e328afa83ecd43817fc9f1104d32f06/transformed/emoji2-1.3.0/AndroidManifest.xml:27:13-37
+78            <meta-data
+78-->[androidx.emoji2:emoji2:1.3.0] /home/rhaoni/.gradle/caches/transforms-4/8e328afa83ecd43817fc9f1104d32f06/transformed/emoji2-1.3.0/AndroidManifest.xml:29:13-31:52
+79                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+79-->[androidx.emoji2:emoji2:1.3.0] /home/rhaoni/.gradle/caches/transforms-4/8e328afa83ecd43817fc9f1104d32f06/transformed/emoji2-1.3.0/AndroidManifest.xml:30:17-75
+80                android:value="androidx.startup" />
+80-->[androidx.emoji2:emoji2:1.3.0] /home/rhaoni/.gradle/caches/transforms-4/8e328afa83ecd43817fc9f1104d32f06/transformed/emoji2-1.3.0/AndroidManifest.xml:31:17-49
+81            <meta-data
+81-->[androidx.lifecycle:lifecycle-process:2.6.2] /home/rhaoni/.gradle/caches/transforms-4/7c37de7747e4bd991b7bc12889014c95/transformed/lifecycle-process-2.6.2/AndroidManifest.xml:29:13-31:52
+82                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+82-->[androidx.lifecycle:lifecycle-process:2.6.2] /home/rhaoni/.gradle/caches/transforms-4/7c37de7747e4bd991b7bc12889014c95/transformed/lifecycle-process-2.6.2/AndroidManifest.xml:30:17-78
+83                android:value="androidx.startup" />
+83-->[androidx.lifecycle:lifecycle-process:2.6.2] /home/rhaoni/.gradle/caches/transforms-4/7c37de7747e4bd991b7bc12889014c95/transformed/lifecycle-process-2.6.2/AndroidManifest.xml:31:17-49
+84            <meta-data
+84-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/rhaoni/.gradle/caches/transforms-4/56e0ec01ae8d110fcb3f363c4673c229/transformed/profileinstaller-1.3.1/AndroidManifest.xml:29:13-31:52
+85                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+85-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/rhaoni/.gradle/caches/transforms-4/56e0ec01ae8d110fcb3f363c4673c229/transformed/profileinstaller-1.3.1/AndroidManifest.xml:30:17-85
+86                android:value="androidx.startup" />
+86-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/rhaoni/.gradle/caches/transforms-4/56e0ec01ae8d110fcb3f363c4673c229/transformed/profileinstaller-1.3.1/AndroidManifest.xml:31:17-49
+87        </provider>
+88
+89        <receiver
+89-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/rhaoni/.gradle/caches/transforms-4/56e0ec01ae8d110fcb3f363c4673c229/transformed/profileinstaller-1.3.1/AndroidManifest.xml:34:9-52:20
+90            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+90-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/rhaoni/.gradle/caches/transforms-4/56e0ec01ae8d110fcb3f363c4673c229/transformed/profileinstaller-1.3.1/AndroidManifest.xml:35:13-76
+91            android:directBootAware="false"
+91-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/rhaoni/.gradle/caches/transforms-4/56e0ec01ae8d110fcb3f363c4673c229/transformed/profileinstaller-1.3.1/AndroidManifest.xml:36:13-44
+92            android:enabled="true"
+92-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/rhaoni/.gradle/caches/transforms-4/56e0ec01ae8d110fcb3f363c4673c229/transformed/profileinstaller-1.3.1/AndroidManifest.xml:37:13-35
+93            android:exported="true"
+93-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/rhaoni/.gradle/caches/transforms-4/56e0ec01ae8d110fcb3f363c4673c229/transformed/profileinstaller-1.3.1/AndroidManifest.xml:38:13-36
+94            android:permission="android.permission.DUMP" >
+94-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/rhaoni/.gradle/caches/transforms-4/56e0ec01ae8d110fcb3f363c4673c229/transformed/profileinstaller-1.3.1/AndroidManifest.xml:39:13-57
+95            <intent-filter>
+95-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/rhaoni/.gradle/caches/transforms-4/56e0ec01ae8d110fcb3f363c4673c229/transformed/profileinstaller-1.3.1/AndroidManifest.xml:40:13-42:29
+96                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+96-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/rhaoni/.gradle/caches/transforms-4/56e0ec01ae8d110fcb3f363c4673c229/transformed/profileinstaller-1.3.1/AndroidManifest.xml:41:17-91
+96-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/rhaoni/.gradle/caches/transforms-4/56e0ec01ae8d110fcb3f363c4673c229/transformed/profileinstaller-1.3.1/AndroidManifest.xml:41:25-88
+97            </intent-filter>
+98            <intent-filter>
+98-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/rhaoni/.gradle/caches/transforms-4/56e0ec01ae8d110fcb3f363c4673c229/transformed/profileinstaller-1.3.1/AndroidManifest.xml:43:13-45:29
+99                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+99-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/rhaoni/.gradle/caches/transforms-4/56e0ec01ae8d110fcb3f363c4673c229/transformed/profileinstaller-1.3.1/AndroidManifest.xml:44:17-85
+99-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/rhaoni/.gradle/caches/transforms-4/56e0ec01ae8d110fcb3f363c4673c229/transformed/profileinstaller-1.3.1/AndroidManifest.xml:44:25-82
+100            </intent-filter>
+101            <intent-filter>
+101-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/rhaoni/.gradle/caches/transforms-4/56e0ec01ae8d110fcb3f363c4673c229/transformed/profileinstaller-1.3.1/AndroidManifest.xml:46:13-48:29
+102                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+102-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/rhaoni/.gradle/caches/transforms-4/56e0ec01ae8d110fcb3f363c4673c229/transformed/profileinstaller-1.3.1/AndroidManifest.xml:47:17-88
+102-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/rhaoni/.gradle/caches/transforms-4/56e0ec01ae8d110fcb3f363c4673c229/transformed/profileinstaller-1.3.1/AndroidManifest.xml:47:25-85
+103            </intent-filter>
+104            <intent-filter>
+104-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/rhaoni/.gradle/caches/transforms-4/56e0ec01ae8d110fcb3f363c4673c229/transformed/profileinstaller-1.3.1/AndroidManifest.xml:49:13-51:29
+105                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+105-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/rhaoni/.gradle/caches/transforms-4/56e0ec01ae8d110fcb3f363c4673c229/transformed/profileinstaller-1.3.1/AndroidManifest.xml:50:17-95
+105-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/rhaoni/.gradle/caches/transforms-4/56e0ec01ae8d110fcb3f363c4673c229/transformed/profileinstaller-1.3.1/AndroidManifest.xml:50:25-92
+106            </intent-filter>
+107        </receiver>
+108    </application>
+109
+110</manifest>

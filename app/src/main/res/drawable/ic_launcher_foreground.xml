@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Anel Externo Sóbrio do Pad -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#6366F1"
+        android:strokeWidth="2.8"
+        android:pathData="M54,54m-31,0a31,31 0,1 1,62 0a31,31 0,1 1,-62 0" />
+    <!-- Corpo de Gamepad / Joystick Minimalista -->
+    <path
+        android:fillColor="#1E293B"
+        android:strokeColor="#38BDF8"
+        android:strokeWidth="2.2"
+        android:pathData="M37,43 C31,43 27,48 27,55 C27,63 31,69 36,69 C40,69 42,64 46,64 L62,64 C66,64 68,69 72,69 C77,69 81,63 81,55 C81,48 77,43 71,43 Z" />
+    <!-- Cruz Direcional (D-Pad Esquerdo) -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M38,49h4v12h-4zM34,53h12v4h-12z" />
+    <!-- Botões de Ação (Direita) -->
+    <path
+        android:fillColor="#6366F1"
+        android:pathData="M68,51m-2.6,0a2.6,2.6 0,1 1,5.2 0a2.6,2.6 0,1 1,-5.2 0" />
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M62,57m-2.6,0a2.6,2.6 0,1 1,5.2 0a2.6,2.6 0,1 1,-5.2 0" />
+    <!-- Ondas de Sinal Remoto (Topo) -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#38BDF8"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:pathData="M46,34 Q54,28 62,34 M49,38 Q54,34 59,38" />
+</vector>

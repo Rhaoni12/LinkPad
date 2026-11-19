@@ -1,0 +1,4 @@
+#Thu Nov 19 12:06:12 BRT 2026
+base.0=/home/rhaoni/BtHidRemote/app/build/intermediates/dex/debug/minifyDebugWithR8/classes.dex
+path.0=classes.dex
+renamed.0=classes.dex
