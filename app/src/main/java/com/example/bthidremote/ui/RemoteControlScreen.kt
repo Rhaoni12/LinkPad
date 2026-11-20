@@ -186,6 +186,7 @@ data class ThemePalette(
 
 fun resolvePalette(themeMode: String, colorStyle: String): ThemePalette {
     val accent = when (colorStyle) {
+        "hardware" -> if (themeMode == "light") Color(0xFFEA580C) else Color(0xFFFB923C)
         "amber" -> Color(0xFFF59E0B)
         "emerald" -> Color(0xFF10B981)
         "titanium" -> if (themeMode == "light") Color(0xFF475569) else Color(0xFF94A3B8)
@@ -193,6 +194,7 @@ fun resolvePalette(themeMode: String, colorStyle: String): ThemePalette {
         else -> Color(0xFF38BDF8)
     }
     val playAccent = when (colorStyle) {
+        "hardware" -> if (themeMode == "light") Color(0xFF16A34A) else Color(0xFF4ADE80)
         "amber" -> Color(0xFFFBBF24)
         "emerald" -> Color(0xFF34D399)
         "titanium" -> if (themeMode == "light") Color(0xFF334155) else Color(0xFFCBD5E1)
@@ -201,13 +203,25 @@ fun resolvePalette(themeMode: String, colorStyle: String): ThemePalette {
     }
     return when (themeMode) {
         "light" -> ThemePalette(
-            bg = if (colorStyle == "titanium") Color(0xFFE2E8F0) else Color(0xFFF1F5F9),
-            surface = if (colorStyle == "titanium") Color(0xFFF8FAFC) else Color(0xFFFFFFFF),
-            surfaceAlt = if (colorStyle == "titanium") Color(0xFFCBD5E1) else Color(0xFFE2E8F0),
-            text = Color(0xFF0F172A),
+            bg = when (colorStyle) {
+                "hardware" -> Color(0xFFF0EDE5)
+                "titanium" -> Color(0xFFE2E8F0)
+                else -> Color(0xFFF1F5F9)
+            },
+            surface = when (colorStyle) {
+                "hardware" -> Color(0xFFFAF8F5)
+                "titanium" -> Color(0xFFF8FAFC)
+                else -> Color(0xFFFFFFFF)
+            },
+            surfaceAlt = when (colorStyle) {
+                "hardware" -> Color(0xFFE3DFD7)
+                "titanium" -> Color(0xFFCBD5E1)
+                else -> Color(0xFFE2E8F0)
+            },
+            text = if (colorStyle == "hardware") Color(0xFF1A1A18) else Color(0xFF0F172A),
             accent = accent,
-            border = accent.copy(alpha = 0.45f),
-            powerAccent = Color(0xFFDC2626),
+            border = if (colorStyle == "hardware") Color(0xFF8A8A87).copy(alpha = 0.45f) else accent.copy(alpha = 0.45f),
+            powerAccent = Color(0xFFD93829),
             playAccent = playAccent
         )
         "amoled" -> ThemePalette(
@@ -443,22 +457,49 @@ fun RemoteControlScreen(
         else -> "Dispositivos Reconhecidos"
     }
 
+    // Cores funcionais do perfil Hardware Color (Claro = preenchido | Escuro = traço no ícone)
+    val isHardwareStyle = settings.colorStyle == "hardware"
+    val isLightMode = settings.themeMode == "light"
+    val hwPower = if (isLightMode) Color(0xFFD93829) else Color(0xFFF87171)
+    val hwPlay = if (isLightMode) Color(0xFF16A34A) else Color(0xFF4ADE80)
+    val hwVol = if (isLightMode) Color(0xFF2563EB) else Color(0xFF60A5FA)
+    val hwSeek = if (isLightMode) Color(0xFFD97706) else Color(0xFFFBBF24)
+    val hwOk = if (isLightMode) Color(0xFFEA580C) else Color(0xFFFB923C)
+    val hwShortcut = if (isLightMode) Color(0xFF0D9488) else Color(0xFF2DD4BF)
+
+    fun hwCard(color: Color, defaultCard: Color): Color =
+        if (isHardwareStyle && isLightMode) color else defaultCard
+
+    fun hwBorder(color: Color, defaultBorder: Color): Color =
+        if (isHardwareStyle) {
+            if (isLightMode) color else color.copy(alpha = 0.35f)
+        } else defaultBorder
+
+    fun hwContent(color: Color, defaultContent: Color): Color =
+        if (isHardwareStyle) {
+            if (isLightMode) Color.White else color
+        } else defaultContent
+
     // Cores dinâmicas do botão Power (Pulsa mais brilhante quando há Sleep Timer ativo)
     val brightPowerColor = Color(0xFFFF3B3B)
     val activePowerContentColor = if (isSleepTimerActive) {
-        lerp(palette.powerAccent, brightPowerColor, powerPulseFraction)
+        lerp(hwContent(hwPower, palette.powerAccent), brightPowerColor, powerPulseFraction)
     } else {
-        palette.powerAccent
+        hwContent(hwPower, palette.powerAccent)
     }
     val activePowerCardColor = if (isSleepTimerActive) {
-        lerp(palette.surfaceAlt, brightPowerColor.copy(alpha = 0.28f), powerPulseFraction)
+        lerp(
+            hwCard(hwPower, palette.surfaceAlt),
+            brightPowerColor.copy(alpha = if (isHardwareStyle && isLightMode) 0.85f else 0.28f),
+            powerPulseFraction
+        )
     } else {
-        palette.surfaceAlt
+        hwCard(hwPower, palette.surfaceAlt)
     }
     val activePowerBorderColor = if (isSleepTimerActive) {
-        lerp(palette.powerAccent.copy(alpha = 0.72f), brightPowerColor, powerPulseFraction)
+        lerp(hwBorder(hwPower, palette.powerAccent.copy(alpha = 0.72f)), brightPowerColor, powerPulseFraction)
     } else {
-        palette.powerAccent.copy(alpha = 0.72f)
+        hwBorder(hwPower, palette.powerAccent.copy(alpha = 0.72f))
     }
 
     Scaffold(
@@ -514,21 +555,20 @@ fun RemoteControlScreen(
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(
-                                text = "NEXUS",
+                                text = "Link",
                                 color = palette.accent,
-                                fontSize = 16.sp,
-                                fontWeight = FontWeight.SemiBold,
+                                fontSize = 17.sp,
+                                fontWeight = FontWeight.Bold,
                                 fontFamily = FontFamily.SansSerif,
-                                letterSpacing = 2.sp
+                                letterSpacing = 0.5.sp
                             )
-                            Spacer(modifier = Modifier.width(5.dp))
                             Text(
-                                text = "PAD",
+                                text = "Pad",
                                 color = palette.text,
-                                fontSize = 16.sp,
+                                fontSize = 17.sp,
                                 fontWeight = FontWeight.Light,
                                 fontFamily = FontFamily.SansSerif,
-                                letterSpacing = 2.sp
+                                letterSpacing = 0.5.sp
                             )
                         }
                         Spacer(modifier = Modifier.height(3.dp))
@@ -815,10 +855,10 @@ fun RemoteControlScreen(
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         RemoteButton(
                             modifier = Modifier.weight(1f),
-                            cardColor = palette.surfaceAlt,
-                            borderColor = palette.playAccent.copy(alpha = 0.75f),
-                            accentColor = palette.playAccent,
-                            contentColor = palette.playAccent,
+                            cardColor = hwCard(hwPlay, palette.surfaceAlt),
+                            borderColor = hwBorder(hwPlay, palette.playAccent.copy(alpha = 0.75f)),
+                            accentColor = if (isHardwareStyle) hwPlay else palette.playAccent,
+                            contentColor = hwContent(hwPlay, palette.playAccent),
                             icon = Icons.Default.PlayArrow,
                             iconSize = 27.dp,
                             shapeRadius = 16,
@@ -827,10 +867,10 @@ fun RemoteControlScreen(
                         )
                         RemoteButton(
                             modifier = Modifier.weight(1f),
-                            cardColor = palette.surface,
-                            borderColor = palette.border,
-                            accentColor = palette.accent,
-                            contentColor = palette.text,
+                            cardColor = hwCard(hwVol, palette.surface),
+                            borderColor = hwBorder(hwVol, palette.border),
+                            accentColor = if (isHardwareStyle) hwVol else palette.accent,
+                            contentColor = hwContent(hwVol, palette.text),
                             icon = Icons.AutoMirrored.Filled.VolumeOff,
                             iconSize = 26.dp,
                             shapeRadius = 16,
@@ -839,10 +879,10 @@ fun RemoteControlScreen(
                         )
                         RemoteButton(
                             modifier = Modifier.weight(1f),
-                            cardColor = palette.surface,
-                            borderColor = palette.border,
-                            accentColor = palette.accent,
-                            contentColor = palette.text,
+                            cardColor = hwCard(hwVol, palette.surface),
+                            borderColor = hwBorder(hwVol, palette.border),
+                            accentColor = if (isHardwareStyle) hwVol else palette.accent,
+                            contentColor = hwContent(hwVol, palette.text),
                             icon = Icons.AutoMirrored.Filled.VolumeDown,
                             iconSize = 26.dp,
                             shapeRadius = 16,
@@ -852,10 +892,10 @@ fun RemoteControlScreen(
                         )
                         RemoteButton(
                             modifier = Modifier.weight(1f),
-                            cardColor = palette.surface,
-                            borderColor = palette.border,
-                            accentColor = palette.accent,
-                            contentColor = palette.text,
+                            cardColor = hwCard(hwVol, palette.surface),
+                            borderColor = hwBorder(hwVol, palette.border),
+                            accentColor = if (isHardwareStyle) hwVol else palette.accent,
+                            contentColor = hwContent(hwVol, palette.text),
                             icon = Icons.AutoMirrored.Filled.VolumeUp,
                             iconSize = 26.dp,
                             shapeRadius = 16,
@@ -868,10 +908,10 @@ fun RemoteControlScreen(
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         RemoteButton(
                             modifier = Modifier.weight(1f),
-                            cardColor = palette.surface,
-                            borderColor = palette.border,
-                            accentColor = palette.accent,
-                            contentColor = palette.text,
+                            cardColor = hwCard(hwSeek, palette.surface),
+                            borderColor = hwBorder(hwSeek, palette.border),
+                            accentColor = if (isHardwareStyle) hwSeek else palette.accent,
+                            contentColor = hwContent(hwSeek, palette.text),
                             icon = Icons.Default.SkipPrevious,
                             iconSize = 26.dp,
                             shapeRadius = 16,
@@ -880,10 +920,10 @@ fun RemoteControlScreen(
                         )
                         RemoteButton(
                             modifier = Modifier.weight(1f),
-                            cardColor = palette.surface,
-                            borderColor = palette.border,
-                            accentColor = palette.accent,
-                            contentColor = palette.text,
+                            cardColor = hwCard(hwSeek, palette.surface),
+                            borderColor = hwBorder(hwSeek, palette.border),
+                            accentColor = if (isHardwareStyle) hwSeek else palette.accent,
+                            contentColor = hwContent(hwSeek, palette.text),
                             icon = Icons.Default.FastRewind,
                             iconSize = 26.dp,
                             shapeRadius = 16,
@@ -893,10 +933,10 @@ fun RemoteControlScreen(
                         )
                         RemoteButton(
                             modifier = Modifier.weight(1f),
-                            cardColor = palette.surface,
-                            borderColor = palette.border,
-                            accentColor = palette.accent,
-                            contentColor = palette.text,
+                            cardColor = hwCard(hwSeek, palette.surface),
+                            borderColor = hwBorder(hwSeek, palette.border),
+                            accentColor = if (isHardwareStyle) hwSeek else palette.accent,
+                            contentColor = hwContent(hwSeek, palette.text),
                             icon = Icons.Default.FastForward,
                             iconSize = 26.dp,
                             shapeRadius = 16,
@@ -906,10 +946,10 @@ fun RemoteControlScreen(
                         )
                         RemoteButton(
                             modifier = Modifier.weight(1f),
-                            cardColor = palette.surface,
-                            borderColor = palette.border,
-                            accentColor = palette.accent,
-                            contentColor = palette.text,
+                            cardColor = hwCard(hwSeek, palette.surface),
+                            borderColor = hwBorder(hwSeek, palette.border),
+                            accentColor = if (isHardwareStyle) hwSeek else palette.accent,
+                            contentColor = hwContent(hwSeek, palette.text),
                             icon = Icons.Default.SkipNext,
                             iconSize = 26.dp,
                             shapeRadius = 16,
@@ -959,7 +999,11 @@ fun RemoteControlScreen(
                             )
                             Spacer(modifier = Modifier.height(4.dp))
                             Text(
-                                text = "1 dedo: Clique | 2 dedos: Dir. / Scroll",
+                                text = when (settings.language) {
+                                    "en" -> "1 finger: Click | 2 fingers: Right / Scroll"
+                                    "es" -> "1 dedo: Clic | 2 dedos: Der. / Scroll"
+                                    else -> "1 dedo: Clique | 2 dedos: Dir. / Scroll"
+                                },
                                 color = palette.text,
                                 fontSize = 11.5.sp
                             )
@@ -1246,10 +1290,10 @@ fun RemoteControlScreen(
                         )
                         RemoteButton(
                             modifier = Modifier.size(94.dp),
-                            cardColor = palette.surface,
-                            borderColor = palette.accent,
-                            accentColor = palette.accent,
-                            contentColor = palette.accent,
+                            cardColor = hwCard(hwOk, palette.surface),
+                            borderColor = hwBorder(hwOk, palette.accent),
+                            accentColor = if (isHardwareStyle) hwOk else palette.accent,
+                            contentColor = hwContent(hwOk, palette.accent),
                             label = "OK",
                             shapeRadius = 50,
                             onPressHaptic = ::triggerVibration,
@@ -1352,10 +1396,10 @@ fun RemoteControlScreen(
                 ) {
                     RemoteButton(
                         modifier = Modifier.weight(1f).fillMaxWidth(),
-                        cardColor = palette.surface,
-                        borderColor = palette.border,
-                        accentColor = palette.accent,
-                        contentColor = palette.text,
+                        cardColor = hwCard(hwSeek, palette.surface),
+                        borderColor = hwBorder(hwSeek, palette.border),
+                        accentColor = if (isHardwareStyle) hwSeek else palette.accent,
+                        contentColor = hwContent(hwSeek, palette.text),
                         icon = Icons.AutoMirrored.Filled.ArrowBack,
                         label = strings.back,
                         shapeRadius = 20,
@@ -1368,10 +1412,10 @@ fun RemoteControlScreen(
                     )
                     RemoteButton(
                         modifier = Modifier.weight(1f).fillMaxWidth(),
-                        cardColor = palette.surface,
-                        borderColor = palette.border,
-                        accentColor = palette.accent,
-                        contentColor = palette.text,
+                        cardColor = hwCard(hwVol, palette.surface),
+                        borderColor = hwBorder(hwVol, palette.border),
+                        accentColor = if (isHardwareStyle) hwVol else palette.accent,
+                        contentColor = hwContent(hwVol, palette.text),
                         icon = Icons.Default.Home,
                         label = strings.home,
                         shapeRadius = 20,
@@ -1388,10 +1432,10 @@ fun RemoteControlScreen(
                 ) {
                     RemoteButton(
                         modifier = Modifier.weight(1f).fillMaxWidth(),
-                        cardColor = palette.surface,
-                        borderColor = palette.border,
-                        accentColor = palette.accent,
-                        contentColor = palette.text,
+                        cardColor = hwCard(hwShortcut, palette.surface),
+                        borderColor = hwBorder(hwShortcut, palette.border),
+                        accentColor = if (isHardwareStyle) hwShortcut else palette.accent,
+                        contentColor = hwContent(hwShortcut, palette.text),
                         icon = resolveActionIcon(settings.topRightAction),
                         label = resolveActionLabel(settings.topRightAction),
                         shapeRadius = 20,
@@ -1406,10 +1450,10 @@ fun RemoteControlScreen(
 
                     RemoteButton(
                         modifier = Modifier.weight(1f).fillMaxWidth(),
-                        cardColor = palette.surface,
-                        borderColor = palette.border,
-                        accentColor = palette.accent,
-                        contentColor = palette.text,
+                        cardColor = hwCard(hwShortcut, palette.surface),
+                        borderColor = hwBorder(hwShortcut, palette.border),
+                        accentColor = if (isHardwareStyle) hwShortcut else palette.accent,
+                        contentColor = hwContent(hwShortcut, palette.text),
                         icon = resolveActionIcon(settings.extraButtonAction),
                         label = resolveActionLabel(settings.extraButtonAction),
                         shapeRadius = 20,
@@ -1484,12 +1528,24 @@ fun RemoteControlScreen(
             titleContentColor = palette.text,
             textContentColor = palette.text,
             title = {
-                Text("Código PIN da Smart TV", fontSize = 17.sp, fontWeight = FontWeight.Bold)
+                Text(
+                    when (settings.language) {
+                        "en" -> "Smart TV PIN Code"
+                        "es" -> "Código PIN de Smart TV"
+                        else -> "Código PIN da Smart TV"
+                    },
+                    fontSize = 17.sp,
+                    fontWeight = FontWeight.Bold
+                )
             },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(
-                        text = "Digite o código de 6 dígitos exibido na TV (${pairingPinTarget?.name}):",
+                        text = when (settings.language) {
+                            "en" -> "Enter the 6-digit code shown on TV (${pairingPinTarget?.name}):"
+                            "es" -> "Ingrese el código de 6 dígitos mostrado en la TV (${pairingPinTarget?.name}):"
+                            else -> "Digite o código de 6 dígitos exibido na TV (${pairingPinTarget?.name}):"
+                        },
                         fontSize = 13.sp,
                         color = palette.text.copy(alpha = 0.85f)
                     )
@@ -1518,7 +1574,15 @@ fun RemoteControlScreen(
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = palette.accent)
                 ) {
-                    Text("Parear TV", color = Color.White, fontWeight = FontWeight.Bold)
+                    Text(
+                        when (settings.language) {
+                            "en" -> "Pair TV"
+                            "es" -> "Vincular TV"
+                            else -> "Parear TV"
+                        },
+                        color = Color.White,
+                        fontWeight = FontWeight.Bold
+                    )
                 }
             },
             dismissButton = {
@@ -2614,6 +2678,7 @@ fun RemoteControlScreen(
                             Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 Text(strings.colorStyleTitle, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
                                 val styles = listOf(
+                                    Triple("hardware", strings.styleHardware, Color(0xFFEA580C)) to strings.styleHardwareSub,
                                     Triple("solaris", strings.styleSolaris, Color(0xFF6366F1)) to strings.styleSolarisSub,
                                     Triple("titanium", strings.styleTitanium, Color(0xFF64748B)) to strings.styleTitaniumSub,
                                     Triple("cyber", strings.styleCyber, Color(0xFF38BDF8)) to strings.styleCyberSub,
@@ -2725,12 +2790,10 @@ fun RemoteControlScreen(
 
                     SettingsPage.LANGUAGE -> {
                         val langs = listOf(
-                            "de" to "Deutsch (Alemão)",
-                            "en" to "English (Inglês)",
-                            "es" to "Español (Espanhol)",
-                            "ja" to "日本語 (Japonês)",
-                            "pt" to "Português (Brasil)"
-                        ).sortedBy { it.second.lowercase() }
+                            "en" to "🇺🇸 English",
+                            "es" to "🇪🇸 Español",
+                            "pt" to "🇧🇷 Português (Brasil)"
+                        )
 
                         langs.forEach { (code, name) ->
                             Row(

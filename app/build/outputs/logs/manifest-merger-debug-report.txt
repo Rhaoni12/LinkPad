@@ -152,13 +152,13 @@ MERGED from [androidx.startup:startup-runtime:1.1.1] /home/rhaoni/.gradle/caches
 	android:supportsRtl
 		ADDED from /home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:27:9-35
 	android:label
-		ADDED from /home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:26:9-34
+		ADDED from /home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:26:9-32
 	android:roundIcon
 		ADDED from /home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:25:9-54
 	android:icon
 		ADDED from /home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:24:9-43
 	android:allowBackup
-		ADDED from /home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:23:9-35
+		ADDED from /home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:23:9-36
 	android:theme
 		ADDED from /home/rhaoni/BtHidRemote/app/src/main/AndroidManifest.xml:28:9-71
 activity#com.example.bthidremote.MainActivity
@@ -309,7 +309,7 @@ ADDED from [androidx.core:core:1.13.1] /home/rhaoni/.gradle/caches/transforms-4/
 		ADDED from [androidx.core:core:1.13.1] /home/rhaoni/.gradle/caches/transforms-4/8e96f9e789a319018466034ccd775481/transformed/core-1.13.1/AndroidManifest.xml:24:9-44
 	android:name
 		ADDED from [androidx.core:core:1.13.1] /home/rhaoni/.gradle/caches/transforms-4/8e96f9e789a319018466034ccd775481/transformed/core-1.13.1/AndroidManifest.xml:23:9-81
-permission#com.example.bthidremote.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+permission#br.com.rmax9k.linkpad.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
 ADDED from [androidx.core:core:1.13.1] /home/rhaoni/.gradle/caches/transforms-4/8e96f9e789a319018466034ccd775481/transformed/core-1.13.1/AndroidManifest.xml:22:5-24:47
 	android:protectionLevel
 		ADDED from [androidx.core:core:1.13.1] /home/rhaoni/.gradle/caches/transforms-4/8e96f9e789a319018466034ccd775481/transformed/core-1.13.1/AndroidManifest.xml:24:9-44
@@ -319,7 +319,7 @@ uses-permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
 ADDED from [androidx.core:core:1.13.1] /home/rhaoni/.gradle/caches/transforms-4/8e96f9e789a319018466034ccd775481/transformed/core-1.13.1/AndroidManifest.xml:26:5-97
 	android:name
 		ADDED from [androidx.core:core:1.13.1] /home/rhaoni/.gradle/caches/transforms-4/8e96f9e789a319018466034ccd775481/transformed/core-1.13.1/AndroidManifest.xml:26:22-94
-uses-permission#com.example.bthidremote.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+uses-permission#br.com.rmax9k.linkpad.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
 ADDED from [androidx.core:core:1.13.1] /home/rhaoni/.gradle/caches/transforms-4/8e96f9e789a319018466034ccd775481/transformed/core-1.13.1/AndroidManifest.xml:26:5-97
 	android:name
 		ADDED from [androidx.core:core:1.13.1] /home/rhaoni/.gradle/caches/transforms-4/8e96f9e789a319018466034ccd775481/transformed/core-1.13.1/AndroidManifest.xml:26:22-94

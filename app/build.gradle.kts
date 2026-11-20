@@ -1,20 +1,27 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
 }
 
+val keystoreProps = Properties().apply {
+    val f = rootProject.file("keystore.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
+}
+
 android {
     namespace = "com.example.bthidremote"
-    compileSdk = 34
+    compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.example.bthidremote"
+        applicationId = "br.com.rmax9k.linkpad"
         minSdk = 28
-        targetSdk = 34
-        versionCode = 4
-        versionName = "1.3.1"
+        targetSdk = 36
+        versionCode = 5
+        versionName = "1.0.0-rc1"
 
-        resourceConfigurations.addAll(listOf("pt", "en", "es", "de", "ja"))
+        resourceConfigurations.addAll(listOf("pt", "en", "es"))
 
         ndk {
             abiFilters.add("arm64-v8a")
@@ -22,11 +29,20 @@ android {
         }
     }
 
+    signingConfigs {
+        create("release") {
+            storeFile = keystoreProps.getProperty("storeFile")?.let { file(it) }
+            storePassword = keystoreProps.getProperty("storePassword")
+            keyAlias = keystoreProps.getProperty("keyAlias")
+            keyPassword = keystoreProps.getProperty("keyPassword")
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("release")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"

@@ -118,6 +118,12 @@ class GoogleTvClient(
     private var sslContextCache: SSLContext? = null
     private var clientCert: X509Certificate? = null
 
+    private fun tr(pt: String, en: String, es: String): String = when (prefs.getString("language", "pt")) {
+        "en" -> en
+        "es" -> es
+        else -> pt
+    }
+
     private fun showToast(msg: String) {
         mainHandler.post {
             Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
@@ -215,9 +221,14 @@ class GoogleTvClient(
 
     private fun buildSslContextWithKeyManagers(kmf: KeyManagerFactory): SSLContext {
         val trustAll = arrayOf<TrustManager>(object : X509TrustManager {
-            override fun checkClientTrusted(chain: Array<out X509Certificate>?, authType: String?) {}
+            override fun checkClientTrusted(chain: Array<out X509Certificate>?, authType: String?) {
+                if (chain.isNullOrEmpty()) throw java.security.cert.CertificateException("Empty client certificate chain")
+            }
             override fun checkServerTrusted(chain: Array<out X509Certificate>?, authType: String?) {
-                if (!chain.isNullOrEmpty()) serverPeerCert = chain[0]
+                if (chain.isNullOrEmpty()) throw java.security.cert.CertificateException("Empty server certificate chain")
+                val peer = chain[0]
+                if (peer.publicKey == null) throw java.security.cert.CertificateException("Invalid server public key")
+                serverPeerCert = peer
             }
             override fun getAcceptedIssuers(): Array<X509Certificate> = emptyArray()
         })
@@ -262,7 +273,7 @@ class GoogleTvClient(
         } catch (_: Exception) {}
         sslContextCache = null
         clientCert = null
-        showToast("PIN e certificado Google TV resetados!")
+        showToast(tr("PIN e certificado Google TV resetados!", "Google TV PIN and certificate reset!", "¡PIN y certificado de Google TV restablecidos!"))
     }
 
     fun startDiscovery() {
@@ -322,7 +333,7 @@ class GoogleTvClient(
                     try { Thread.sleep(750) } catch (_: Exception) {}
                 }
                 if (!authRejected) {
-                    showToast("TV indisponível no momento (${host.name}). Verifique se está ligada.")
+                    showToast(tr("TV indisponível no momento (${host.name}). Verifique se está ligada.", "TV unavailable right now (${host.name}). Check if it is turned on.", "TV no disponible ahora (${host.name}). Verifique si está encendida."))
                     onDisconnected("TV offline ou reiniciando")
                     return@Thread
                 }
@@ -369,7 +380,7 @@ class GoogleTvClient(
             isConnected = true
             markHostPaired(host, true)
             onConnected(host)
-            showToast("Conectado à ${host.name}!")
+            showToast(tr("Conectado à ${host.name}!", "Connected to ${host.name}!", "¡Conectado a ${host.name}!"))
 
             Thread { listenRemoteLoop(input, output) }.start()
             ConnectResult.SUCCESS
@@ -441,7 +452,7 @@ class GoogleTvClient(
     }
 
     private fun sendRemoteConfigureResponse(output: OutputStream) {
-        val model = Build.MODEL ?: "NEXUS PAD"
+        val model = Build.MODEL ?: "LinkPad"
         val vendor = Build.MANUFACTURER ?: "Android"
         val devInfo = ByteArrayOutputStream().apply {
             write(pbStringField(1, model))
@@ -464,7 +475,7 @@ class GoogleTvClient(
         try {
             closePairingSocket()
             pendingPairHost = host
-            showToast("Solicitando PIN na tela da ${host.name}...")
+            showToast(tr("Solicitando PIN na tela da ${host.name}...", "Requesting PIN on ${host.name} screen...", "Solicitando PIN en la pantalla de ${host.name}..."))
 
             val sock = createTlsSocket(host.ip, 6467, 8000)
             val input = sock.inputStream
@@ -475,7 +486,7 @@ class GoogleTvClient(
 
             val pairReqSub = ByteArrayOutputStream().apply {
                 write(pbStringField(1, "androidtvremote2"))
-                write(pbStringField(2, "NEXUS PAD"))
+                write(pbStringField(2, "LinkPad"))
             }.toByteArray()
             val msg1 = ByteArrayOutputStream().apply {
                 write(pbVarintField(1, 2))
@@ -516,7 +527,7 @@ class GoogleTvClient(
             onPinRequired(host)
         } catch (e: Exception) {
             closePairingSocket()
-            showToast("Erro ao pedir PIN na TV: ${e.message ?: "Conexão recusada"}")
+            showToast(tr("Erro ao pedir PIN na TV: ${e.message ?: "Conexão recusada"}", "Error requesting TV PIN: ${e.message ?: "Connection refused"}", "Error al pedir PIN en la TV: ${e.message ?: "Conexión rechazada"}"))
             onDisconnected("Falha ao abrir pareamento na porta 6467.")
         }
     }
@@ -530,7 +541,7 @@ class GoogleTvClient(
         Thread {
             try {
                 if (cleanPin.length != 6) {
-                    showToast("O PIN deve ter 6 caracteres.")
+                    showToast(tr("O PIN deve ter 6 caracteres.", "PIN must be 6 characters.", "El PIN debe tener 6 caracteres."))
                     return@Thread
                 }
                 val clientPublic = (clientCert?.publicKey as? RSAPublicKey) ?: return@Thread
@@ -580,16 +591,16 @@ class GoogleTvClient(
                     markHostPaired(host, true)
                     Thread.sleep(400)
                     if (tryConnectRemotePort(host) != ConnectResult.SUCCESS) {
-                        showToast("Pareado, mas a porta 6466 não respondeu.")
+                        showToast(tr("Pareado, mas a porta 6466 não respondeu.", "Paired, but port 6466 did not respond.", "Vinculado, pero el puerto 6466 no respondió."))
                         onDisconnected("Erro na porta 6466.")
                     }
                 } else {
-                    showToast("PIN incorreto ou expirado na TV.")
+                    showToast(tr("PIN incorreto ou expirado na TV.", "Incorrect or expired PIN on TV.", "PIN incorrecto o expirado en la TV."))
                     onDisconnected("PIN incorreto.")
                 }
             } catch (e: Exception) {
                 closePairingSocket()
-                showToast("Falha ao validar PIN: ${e.message}")
+                showToast(tr("Falha ao validar PIN: ${e.message}", "Failed to validate PIN: ${e.message}", "Error al validar el PIN: ${e.message}"))
                 onDisconnected("Erro ao validar PIN.")
             }
         }.start()

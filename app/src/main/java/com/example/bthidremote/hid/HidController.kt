@@ -150,14 +150,39 @@ class HidController private constructor(context: Context) {
         val isConn = _status.value == ConnectionStatus.CONNECTED
         val timerSec = _sleepTimerRemainingSec.value
         if (isConn || timerSec > 0) {
-            val dev = _connectedDeviceName.value ?: "Dispositivo"
-            val title = if (isConn) "Conectado a $dev" else "Sleep Timer ativo"
+            val lang = prefs.getString("language", "pt") ?: "pt"
+            val dev = _connectedDeviceName.value ?: when (lang) {
+                "en" -> "Device"
+                "es" -> "Dispositivo"
+                else -> "Dispositivo"
+            }
+            val title = if (isConn) {
+                when (lang) {
+                    "en" -> "Connected to $dev"
+                    "es" -> "Conectado a $dev"
+                    else -> "Conectado a $dev"
+                }
+            } else {
+                when (lang) {
+                    "en" -> "Sleep Timer active"
+                    "es" -> "Temporizador activo"
+                    else -> "Sleep Timer ativo"
+                }
+            }
             val text = if (timerSec > 0) {
                 val m = timerSec / 60
                 val s = timerSec % 60
-                "Desligamento programado em %02d:%02d".format(m, s)
+                when (lang) {
+                    "en" -> "Scheduled power-off in %02d:%02d".format(m, s)
+                    "es" -> "Apagado programado en %02d:%02d".format(m, s)
+                    else -> "Desligamento programado em %02d:%02d".format(m, s)
+                }
             } else {
-                "Conexão mantida em segundo plano"
+                when (lang) {
+                    "en" -> "Connection kept active in background"
+                    "es" -> "Conexión mantenida en segundo plano"
+                    else -> "Conexão mantida em segundo plano"
+                }
             }
             KeepAliveService.startOrUpdate(appContext, title, text)
         } else {
@@ -334,9 +359,9 @@ class HidController private constructor(context: Context) {
     )
 
     private val sdpSettings = BluetoothHidDeviceAppSdpSettings(
-        "NEXUS PAD Remote",
+        "LinkPad Remote",
         "Bluetooth HID Remote Control, Trackpad & Keyboard",
-        "NexusLabs",
+        "LinkPad",
         BluetoothHidDevice.SUBCLASS1_COMBO,
         HidDescriptor.DESCRIPTOR
     )
