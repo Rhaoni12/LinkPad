@@ -644,7 +644,6 @@ class HidController private constructor(context: Context) {
     private fun triggerPowerOffDevice() {
         if (activeGoogleTvHost != null && googleTvClient.isConnected) {
             googleTvClient.sendKeyPress(GoogleTvClient.KEYCODE_SLEEP)
-            googleTvClient.sendKeyPress(GoogleTvClient.KEYCODE_POWER)
             return
         }
         val wifiTarget = activeWifiHost
@@ -652,23 +651,7 @@ class HidController private constructor(context: Context) {
             sendUdpPacket("K:APPS", wifiTarget)
             return
         }
-        reportQueue.trySend {
-            val dev = connectedDevice ?: return@trySend
-            val service = hidDevice ?: return@trySend
-            val lowP = (HidDescriptor.MEDIA_POWER and 0xFF).toByte()
-            val highP = ((HidDescriptor.MEDIA_POWER shr 8) and 0xFF).toByte()
-            service.sendReport(dev, HidDescriptor.REPORT_ID_CONSUMER, byteArrayOf(lowP, highP))
-            delay(60)
-            service.sendReport(dev, HidDescriptor.REPORT_ID_CONSUMER, byteArrayOf(0, 0))
-            delay(40)
-
-            val lowS = (HidDescriptor.MEDIA_SLEEP and 0xFF).toByte()
-            val highS = ((HidDescriptor.MEDIA_SLEEP shr 8) and 0xFF).toByte()
-            service.sendReport(dev, HidDescriptor.REPORT_ID_CONSUMER, byteArrayOf(lowS, highS))
-            delay(60)
-            service.sendReport(dev, HidDescriptor.REPORT_ID_CONSUMER, byteArrayOf(0, 0))
-            delay(20)
-        }
+        sendConsumerKey(HidDescriptor.MEDIA_POWER)
     }
 
     private fun sendUdpPacket(payload: String, targetHost: PcServerHost? = activeWifiHost) {
@@ -1073,21 +1056,7 @@ class HidController private constructor(context: Context) {
             sendUdpPacket("K:APPS", wifiTarget)
             return
         }
-        reportQueue.trySend {
-            val dev = connectedDevice ?: return@trySend
-            val service = hidDevice ?: return@trySend
-            val low = (HidDescriptor.MEDIA_MENU and 0xFF).toByte()
-            val high = ((HidDescriptor.MEDIA_MENU shr 8) and 0xFF).toByte()
-            service.sendReport(dev, HidDescriptor.REPORT_ID_CONSUMER, byteArrayOf(low, high))
-            delay(35)
-            service.sendReport(dev, HidDescriptor.REPORT_ID_CONSUMER, byteArrayOf(0, 0))
-            delay(18)
-            val press = byteArrayOf(0, 0, HidDescriptor.KEY_APPLICATION.toByte(), 0, 0, 0, 0, 0)
-            service.sendReport(dev, HidDescriptor.REPORT_ID_KEYBOARD, press)
-            delay(35)
-            service.sendReport(dev, HidDescriptor.REPORT_ID_KEYBOARD, ByteArray(8))
-            delay(18)
-        }
+        sendConsumerKey(HidDescriptor.MEDIA_MENU)
     }
 
     fun sendAppSwitchKey() {

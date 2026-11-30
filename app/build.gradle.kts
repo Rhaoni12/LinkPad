@@ -1,13 +1,6 @@
-import java.util.Properties
-
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
-}
-
-val keystoreProps = Properties().apply {
-    val f = rootProject.file("keystore.properties")
-    if (f.exists()) f.inputStream().use { load(it) }
 }
 
 android {
@@ -30,19 +23,24 @@ android {
     }
 
     signingConfigs {
-        create("release") {
-            storeFile = keystoreProps.getProperty("storeFile")?.let { file(it) }
-            storePassword = keystoreProps.getProperty("storePassword")
-            keyAlias = keystoreProps.getProperty("keyAlias")
-            keyPassword = keystoreProps.getProperty("keyPassword")
+        maybeCreate("release").apply {
+            val keystorePath = providers.gradleProperty("RMAX9K_STORE_FILE").orNull
+            if (!keystorePath.isNullOrBlank()) {
+                storeFile = file(keystorePath)
+                storePassword = providers.gradleProperty("RMAX9K_STORE_PASSWORD").orNull
+                keyAlias = providers.gradleProperty("RMAX9K_KEY_ALIAS").orNull
+                keyPassword = providers.gradleProperty("RMAX9K_KEY_PASSWORD").orNull
+            }
         }
     }
 
     buildTypes {
         release {
+            isDebuggable = false
+            isJniDebuggable = false
+            signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = true
             isShrinkResources = true
-            signingConfig = signingConfigs.getByName("release")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
